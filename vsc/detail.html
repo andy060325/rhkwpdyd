@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Pioneers - 인물 상세 백과</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 상단 영역 -->
+    <header>
+        <h1><a href="index.html" style="text-decoration: none; color: inherit;">AI Pioneers</a></h1>
+        <input type="text" placeholder="인물 또는 이론 검색...">
+    </header>
+
+    <!-- 상세 페이지 메인 컨테이너 -->
+    <div class="detail-container">
+        
+        <!-- 좌측 사이드바 -->
+        <aside class="sidebar">
+            <h3>개척자 목록</h3>
+            <ul id="pioneer-list">
+                <!-- 자바스크립트에서 조작하기 쉽도록 각 li에 id를 부여했습니다. -->
+                <li id="nav-turing"><a href="#" onclick="changePioneer('turing'); return false;">앨런 튜링 (Alan Turing)</a></li>
+                <li id="nav-simon"><a href="#" onclick="changePioneer('simon'); return false;">허버트 사이먼 (Herbert Simon)</a></li>
+                <li id="nav-mccarthy"><a href="#" onclick="changePioneer('mccarthy'); return false;">존 매카시 (John McCarthy)</a></li>
+                <li id="nav-minsky"><a href="#" onclick="changePioneer('minsky'); return false;">마빈 민스키 (Marvin Minsky)</a></li>
+                <li id="nav-samuel"><a href="#" onclick="changePioneer('samuel'); return false;">아서 사무엘 (Arthur Samuel)</a></li>
+            </ul>
+        </aside>
+
+        <!-- 우측 본문 영역 (내용이 바뀔 부분) -->
+        <main class="main-content">
+            <div class="profile-header">
+                <h2 id="pioneer-name">인물 이름</h2>
+                <p id="pioneer-dates">생몰 연도</p>
+            </div>
+
+            <section class="content-section">
+                <h4>1. 생애</h4>
+                <p id="pioneer-life">생애 정보가 출력됩니다.</p>
+            </section>
+
+            <section class="content-section">
+                <h4>2. 핵심 이론 및 업적</h4>
+                <p id="pioneer-theory">핵심 이론 정보가 출력됩니다.</p>
+            </section>
+        </main>
+
+    </div>
+
+    <!-- 하단 푸터 -->
+    <footer>
+        <p>웹클라이언트프로그래밍 20250963 오승현</p>
+    </footer>
+
+    <!-- 자바스크립트 영역 -->
+    <script>
+        // 인물별 데이터를 담은 객체
+        const pioneersData = {
+            turing: {
+                name: "앨런 튜링 (Alan Mathison Turing)",
+                dates: "1912년 6월 23일 ~ 1954년 6월 7일",
+                life: "앨런 튜링은 영국의 수학자, 논리학자, 암호학자이자 현대 컴퓨터 과학의 선구자입니다. 제2차 세계 대전 당시 독일군의 에니그마 암호를 해독하는 데 결정적인 역할을 하여 연합군의 승리에 크게 기여했습니다.",
+                theory: "<strong>튜링 기계 (Turing Machine):</strong> 1936년에 고안된 추상적인 계산 기계로, 현대 컴퓨터의 알고리즘과 계산 개념을 수리논리학적으로 정립한 모델입니다.<br><br><strong>튜링 테스트 (Turing Test):</strong> 1950년 '계산 기계와 지능'이라는 논문에서 제안한 개념으로, 기계가 인간과 얼마나 비슷하게 대화할 수 있는지를 기준으로 기계의 '지능' 여부를 판별하는 시험입니다."
+            },
+            simon: {
+                name: "허버트 사이먼 (Herbert Alexander Simon)",
+                dates: "1916년 6월 15일 ~ 2001년 2월 9일",
+                life: "미국의 인지심리학자, 정치학자이자 인공지능 연구의 선구자입니다. 인간의 의사결정 과정을 연구하여 노벨 경제학상을 수상하기도 했으며, 기호주의(Symbolic AI) 인공지능의 토대를 마련했습니다.",
+                theory: "<strong>논리 이론가 (Logic Theorist):</strong> 1956년 앨런 뉴얼과 함께 개발한 세계 최초의 인공지능 프로그램 중 하나로, 기호 논리학을 이용해 수학적 정리를 증명했습니다.<br><br><strong>범용 문제 해결기 (GPS):</strong> 수단-목표 분석 기법을 사용하여 인간이 문제를 해결하는 인지 과정을 컴퓨터로 모방한 초기 AI 모델입니다."
+            },
+            mccarthy: {
+                name: "존 매카시 (John McCarthy)",
+                dates: "1927년 9월 4일 ~ 2011년 10월 24일",
+                life: "미국의 컴퓨터 과학자로, 인지 과학 및 인공지능 분야의 가장 핵심적인 인물 중 하나입니다. 다트머스 회의를 주도하며 인공지능이라는 학문적 분야를 탄생시켰습니다.",
+                theory: "<strong>'인공지능' 명칭 창안:</strong> 1956년 다트머스 회의에서 'Artificial Intelligence(인공지능)'라는 용어를 최초로 제안하고 공식화했습니다.<br><br><strong>LISP 프로그래밍 언어:</strong> 1958년에 개발된 프로그래밍 언어로, 기호 처리와 리스트 자료구조를 다루는 데 탁월하여 수십 년간 인공지능 연구의 표준 언어로 사용되었습니다."
+            },
+            minsky: {
+                name: "마빈 민스키 (Marvin Lee Minsky)",
+                dates: "1927년 8월 9일 ~ 2016년 1월 24일",
+                life: "미국의 인지 과학자이자 컴퓨터 과학자로, 매사추세츠 공과대학교(MIT) 인공지능 연구소의 공동 설립자입니다. 인간의 마음을 여러 작은 에이전트들의 집합으로 보는 '마음의 사회' 이론을 주창했습니다.",
+                theory: "<strong>마음의 사회 (Society of Mind):</strong> 인간의 지능은 지능이 없는 작고 단순한 에이전트들이 상호작용하여 만들어내는 창발적 현상이라고 설명한 이론입니다.<br><br><strong>SNARC (확률적 신경 아날로그 강화 계산기):</strong> 1951년에 개발된 최초의 인공 신경망 학습 기계로, 쥐가 미로를 찾는 과정을 시뮬레이션했습니다."
+            },
+            samuel: {
+                name: "아서 사무엘 (Arthur Lee Samuel)",
+                dates: "1901년 12월 5일 ~ 1990년 7월 29일",
+                life: "미국의 컴퓨터 과학자로, 인공지능의 하위 분야인 '머신러닝(기계 학습)'을 개척한 인물입니다. IBM에서 근무하며 세계 최초로 스스로 학습하는 컴퓨터 프로그램을 개발했습니다.",
+                theory: "<strong>머신러닝 (Machine Learning) 명칭 창안:</strong> 1959년, 컴퓨터가 명시적으로 프로그래밍되지 않고도 학습할 수 있는 능력을 부여하는 연구 분야를 '머신러닝'이라고 명명했습니다.<br><br><strong>체커(Checkers) 프로그램:</strong> 자신과 수천 번의 게임을 플레이하며 전략을 개선(강화 학습의 초기 형태)하여, 결국 개발자인 사무엘 본인보다 더 게임을 잘하게 된 기념비적인 인공지능입니다."
+            }
+        };
+
+        // 클릭하거나 페이지가 로드될 때 정보를 변경하는 함수
+        function changePioneer(pioneerId) {
+            // 1. 객체에서 데이터 가져오기 (만약 이상한 값이 들어오면 튜링으로 고정)
+            const data = pioneersData[pioneerId] || pioneersData['turing'];
+
+            // 2. 화면(DOM)의 텍스트 교체하기
+            document.getElementById('pioneer-name').innerHTML = data.name;
+            document.getElementById('pioneer-dates').innerHTML = data.dates;
+            document.getElementById('pioneer-life').innerHTML = data.life;
+            document.getElementById('pioneer-theory').innerHTML = data.theory;
+
+            // 3. 사이드바의 활성화(선택됨) 상태 표시 변경
+            const listItems = document.querySelectorAll('#pioneer-list li');
+            listItems.forEach(item => {
+                item.classList.remove('active'); // 전체 활성화 제거
+            });
+            
+            // 전달받은 id에 해당하는 li 태그에만 활성화 클래스 추가
+            const activeItem = document.getElementById('nav-' + pioneerId);
+            if(activeItem) {
+                activeItem.classList.add('active');
+            }
+        }
+
+        // ==========================================
+        // [핵심 추가 코드] 페이지가 로드될 때 실행되는 함수
+        // ==========================================
+        window.onload = function() {
+            // 주소창에서 파라미터(예: ?pioneer=simon)를 읽어옵니다.
+            const urlParams = new URLSearchParams(window.location.search);
+            // pioneer 값을 가져오고, 파라미터가 없으면 'turing'을 기본값으로 사용합니다.
+            const initialPioneer = urlParams.get('pioneer') || 'turing';
+            
+            // 화면에 해당 인물을 띄워줍니다.
+            changePioneer(initialPioneer);
+        };
+    </script>
+</body>
+</html>
